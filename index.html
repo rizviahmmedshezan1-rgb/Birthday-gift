@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff6ec4,#7873f5,#4ADEDE);
+    background-size:400% 400%;
+    animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 30px rgba(255,255,255,.3);
+}
+
+h1{
+    font-size:3rem;
+    animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 30px yellow,
+0 0 50px orange;
+}
+}
+
+h2{
+margin-top:10px;
+font-size:1.8rem;
+}
+
+p{
+margin-top:20px;
+font-size:1.1rem;
+line-height:1.7;
+}
+
+button{
+margin-top:30px;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#ff4081;
+color:white;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff0066;
+}
+
+#message{
+margin-top:25px;
+font-size:1.5rem;
+display:none;
+animation:pop .8s;
+}
+
+@keyframes pop{
+0%{
+transform:scale(.2);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+/* Balloons */
+
+.balloon{
+position:absolute;
+bottom:-150px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:float linear infinite;
+opacity:.8;
+}
+
+.balloon:before{
+content:'';
+position:absolute;
+width:2px;
+height:100px;
+background:white;
+left:50%;
+top:80px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+/* Confetti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+h1{
+font-size:2.2rem;
+}
+
+h2{
+font-size:1.3rem;
+}
+
+p{
+font-size:1rem;
+}
+
+button{
+width:100%;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<h2>Dear Friend ❤️</h2>
+
+<p>
+Wishing you endless happiness, good health,
+lots of success, and a year filled with beautiful
+memories. May all your dreams come true.
+Have a fantastic birthday! 🎉🎁🎈
+</p>
+
+<button onclick="celebrate()">
+🎉 Click for Surprise 🎉
+</button>
+
+<div id="message">
+🥳 Have an Amazing Birthday! 🎂🎉❤️
+</div>
+
+</div>
+
+<audio id="music">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const colors=[
+"#ff0",
+"#0ff",
+"#f0f",
+"#0f0",
+"#f00",
+"#00f",
+"#fff",
+"#ff9800"
+];
+
+function createConfetti(){
+
+for(let i=0;i<250;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+c.style.width=Math.random()*8+6+"px";
+
+c.style.height=Math.random()*12+6+"px";
+
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+
+}
+
+function balloons(){
+
+const balloonColors=[
+"#ff4d6d",
+"#00b4d8",
+"#ffd60a",
+"#9d4edd",
+"#06d6a0"
+];
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.background=balloonColors[Math.floor(Math.random()*balloonColors.length)];
+
+b.style.animationDuration=(Math.random()*6+6)+"s";
+
+b.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(b);
+
+}
+
+}
+
+balloons();
+
+function celebrate(){
+
+document.getElementById("message").style.display="block";
+
+createConfetti();
+
+let music=document.getElementById("music");
+
+music.play().catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
